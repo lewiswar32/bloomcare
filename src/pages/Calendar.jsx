@@ -1,11 +1,18 @@
 import { useBloom } from "../context/BloomContext";
 import { useState } from "react";
+import { calculateCycle } from "../utils/cycleCalculator";
 
 
 export default function Calendar() {
 
 
   const { bloomData, setBloomData } = useBloom();
+
+
+  const cycleInfo = calculateCycle(
+    bloomData.lastPeriodStart,
+    bloomData.cycleLength
+  );
 
 
   const [selectedDay, setSelectedDay] = useState(null);
@@ -177,6 +184,38 @@ export default function Calendar() {
 
       </div>
 
+
+
+
+      <div className="card">
+
+
+        <h2>
+          🌸 Cycle Prediction
+        </h2>
+
+
+        <p>
+          🔴 Next Period:
+          {cycleInfo.nextPeriod.toDateString()}
+        </p>
+
+
+        <p>
+          🌱 Ovulation:
+          {cycleInfo.ovulation.toDateString()}
+        </p>
+
+
+        <p>
+          ✨ Fertile Window:
+          {cycleInfo.fertileStart.toDateString()}
+          -
+          {cycleInfo.fertileEnd.toDateString()}
+        </p>
+
+
+      </div>
 
 
 

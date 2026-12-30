@@ -17,6 +17,12 @@ export function BloomProvider({ children }) {
 
     cycleLength: 28,
 
+    periodLength: 5,
+
+    lastPeriodStart: "2026-12-01",
+
+    cycleHistory: [],
+
     periodDays: [],
 
     ovulationDays: [],
