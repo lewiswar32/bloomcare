@@ -1,23 +1,102 @@
+import { useBloom } from "../context/BloomContext";
+
+
 export default function Cycle() {
+
+
+  const { bloomData, setBloomData } = useBloom();
+
+
+
+  function updateMood(mood) {
+
+    setBloomData({
+
+      ...bloomData,
+
+      mood
+
+    });
+
+  }
+
+
+
+  function updateEnergy(energy) {
+
+    setBloomData({
+
+      ...bloomData,
+
+      energy
+
+    });
+
+  }
+
+
+
+  function updateDischarge(discharge) {
+
+    setBloomData({
+
+      ...bloomData,
+
+      discharge
+
+    });
+
+  }
+
+
+
+  function addIntimacy() {
+
+    const today = new Date().toISOString().split("T")[0];
+
+
+    setBloomData({
+
+      ...bloomData,
+
+      intimacyDays: [
+
+        ...bloomData.intimacyDays,
+
+        today
+
+      ]
+
+    });
+
+  }
+
+
 
   return (
 
     <div className="page">
+
 
       <h1>
         🌸 Cycle
       </h1>
 
 
+
       <div className="card cycleHero">
+
 
         <p>
           Current Cycle
         </p>
 
+
         <h2>
-          Day 14
+          Day {bloomData.cycleDay}
         </h2>
+
+
 
         <div className="cycleBar">
 
@@ -27,7 +106,7 @@ export default function Cycle() {
 
 
         <p>
-          Ovulation window approaching ✨
+          🌱 Fertile window approaching
         </p>
 
 
@@ -35,55 +114,163 @@ export default function Cycle() {
 
 
 
+
       <div className="card">
+
 
         <h2>
           Today
         </h2>
 
 
+
         <p>
-          😊 Mood: Good
+          😊 Mood: {bloomData.mood}
         </p>
 
 
         <p>
-          ⚡ Energy: High
+          ⚡ Energy: {bloomData.energy}
         </p>
 
 
         <p>
-          💧 Symptoms: None
+          💧 Discharge: {bloomData.discharge}
         </p>
 
 
       </div>
+
 
 
 
       <div className="card">
 
+
         <h2>
-          Quick Track
+          😊 Mood Tracker
         </h2>
 
 
-        <button className="trackButton">
-          😊 Mood
+        <button
+          className="trackButton"
+          onClick={() => updateMood("Happy")}
+        >
+          😊 Happy
         </button>
 
 
-        <button className="trackButton">
-          💧 Symptoms
+        <button
+          className="trackButton"
+          onClick={() => updateMood("Calm")}
+        >
+          😌 Calm
         </button>
 
 
-        <button className="trackButton">
-          🌸 Flow
+        <button
+          className="trackButton"
+          onClick={() => updateMood("Tired")}
+        >
+          😴 Tired
         </button>
 
 
       </div>
+
+
+
+
+
+      <div className="card">
+
+
+        <h2>
+          ⚡ Energy
+        </h2>
+
+
+        <button
+          className="trackButton"
+          onClick={() => updateEnergy("High")}
+        >
+          ⚡ High
+        </button>
+
+
+        <button
+          className="trackButton"
+          onClick={() => updateEnergy("Low")}
+        >
+          🌙 Low
+        </button>
+
+
+      </div>
+
+
+
+
+      <div className="card">
+
+
+        <h2>
+          💧 Discharge
+        </h2>
+
+
+        <button
+          className="trackButton"
+          onClick={() => updateDischarge("Dry")}
+        >
+          ⚪ Dry
+        </button>
+
+
+        <button
+          className="trackButton"
+          onClick={() => updateDischarge("Creamy")}
+        >
+          🤍 Creamy
+        </button>
+
+
+        <button
+          className="trackButton"
+          onClick={() => updateDischarge("Watery")}
+        >
+          💧 Watery
+        </button>
+
+
+      </div>
+
+
+
+
+
+      <div className="card">
+
+
+        <h2>
+          💗 Intimacy
+        </h2>
+
+
+        <button
+          className="trackButton"
+          onClick={addIntimacy}
+        >
+          {bloomData.intimacyDays.includes(
+            new Date().toISOString().split("T")[0]
+          )
+            ? "💗 Logged Today"
+            : "💗 Log Today"}
+        </button>
+
+
+      </div>
+
 
 
     </div>
