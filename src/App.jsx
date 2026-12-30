@@ -6,6 +6,7 @@ import Notes from "./pages/Notes";
 import Love from "./pages/Love";
 import Events from "./pages/Events";
 import Settings from "./pages/Settings";
+import Calendar from "./pages/Calendar";
 
 import Navbar from "./components/Navbar";
 
@@ -28,6 +29,8 @@ function App() {
     if (page === "events") return <Events />;
 
     if (page === "settings") return <Settings />;
+
+    if (page === "calendar") return <Calendar />;
 
     return <Home />;
 

@@ -48,6 +48,20 @@ export default function Navbar({ setPage }) {
 
           <button onClick={()=>{
 
+            setPage("calendar");
+
+            setOpen(false);
+
+          }}>
+
+            🌸 Cycle Calendar
+
+          </button>
+
+
+
+          <button onClick={()=>{
+
             setPage("love");
 
             setOpen(false);

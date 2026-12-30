@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
+import { BloomProvider } from './context/BloomContext.jsx'
+
 
 const savedDark =
   localStorage.getItem("bloomcare-dark") === "true";
@@ -20,7 +22,11 @@ createRoot(document.getElementById('root')).render(
 
   <StrictMode>
 
-    <App />
+    <BloomProvider>
+
+      <App />
+
+    </BloomProvider>
 
   </StrictMode>
 
