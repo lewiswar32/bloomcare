@@ -1,0 +1,846 @@
+.phone {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e7,#fff5fa);
+}
+
+
+.app {
+
+  width:390px;
+  height:844px;
+
+  background:#fff7fb;
+
+  border-radius:45px;
+
+  padding:30px;
+
+  box-shadow:0 25px 60px rgba(214,51,132,.25);
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+
+.page {
+
+  height:100%;
+
+  overflow-y:auto;
+
+  padding-bottom:100px;
+
+}
+
+
+.page h1 {
+
+  color:#d63384;
+
+  font-size:36px;
+
+  margin-bottom:5px;
+
+}
+
+
+.page p {
+
+  color:#8a6475;
+
+}
+
+
+.card {
+
+  background:white;
+
+  padding:20px;
+
+  margin-top:20px;
+
+  border-radius:25px;
+
+  box-shadow:0 10px 30px rgba(214,51,132,.12);
+
+}
+
+
+.card h2 {
+
+  color:#d63384;
+
+}
+
+
+.navbar {
+
+  position:absolute;
+
+  bottom:20px;
+
+  left:20px;
+
+  right:20px;
+
+  height:75px;
+
+  background:white;
+
+  border-radius:30px;
+
+  display:flex;
+
+  justify-content:space-around;
+
+  align-items:center;
+
+  box-shadow:0 10px 30px rgba(214,51,132,.15);
+
+}
+
+
+.navbar button {
+
+  border:none;
+
+  background:none;
+
+  font-size:22px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  color:#d63384;
+
+}
+
+
+.navbar span {
+
+  font-size:11px;
+
+  margin-top:5px;
+
+}
+
+
+.header {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:25px;
+
+}
+
+
+.small {
+
+  margin:0;
+
+  font-size:14px;
+
+  color:#a47791;
+
+}
+
+
+.header h1 {
+
+  margin:5px 0 0;
+
+}
+
+
+.profile {
+
+  width:55px;
+
+  height:55px;
+
+  border-radius:50%;
+
+  background:#ffd6e7;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  font-size:25px;
+
+}
+
+
+.card {
+
+  backdrop-filter:blur(10px);
+
+}
+
+
+.card h2 {
+
+  margin:5px 0;
+
+  font-size:26px;
+
+}
+
+
+
+
+textarea {
+
+  width:100%;
+
+  height:120px;
+
+  border:none;
+
+  outline:none;
+
+  resize:none;
+
+  background:#fff5fa;
+
+  border-radius:20px;
+
+  padding:15px;
+
+  font-size:16px;
+
+}
+
+
+.addButton {
+
+  margin-top:15px;
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:20px;
+
+  background:#d63384;
+
+  color:white;
+
+  font-size:16px;
+
+}
+
+
+.addButton:active {
+
+  transform:scale(.97);
+
+}
+
+
+
+
+.noteCard {
+
+  position:relative;
+
+}
+
+
+.deleteButton {
+
+  width:100%;
+
+  margin-top:10px;
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:#ffe0ea;
+
+  color:#d63384;
+
+  font-size:15px;
+
+}
+
+
+.deleteButton:active {
+
+  transform:scale(.97);
+
+}
+
+
+
+.quickMenu {
+
+  position:absolute;
+
+  bottom:110px;
+
+  left:50%;
+
+  transform:translateX(-50%);
+
+  background:white;
+
+  padding:15px;
+
+  border-radius:25px;
+
+  box-shadow:0 15px 40px rgba(214,51,132,.25);
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+  z-index:100;
+
+}
+
+
+.quickMenu button {
+
+  border:none;
+
+  background:#fff0f7;
+
+  color:#d63384;
+
+  padding:14px 25px;
+
+  border-radius:18px;
+
+  font-size:15px;
+
+}
+
+
+.page {
+
+  animation: fadeSlide 0.35s ease;
+
+}
+
+
+@keyframes fadeSlide {
+
+  from {
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+  }
+
+  to {
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+
+.navbar button {
+
+  transition:0.2s;
+
+}
+
+
+.navbar button:active {
+
+  transform:scale(0.85);
+
+}
+
+
+.card {
+
+  animation: cardPop 0.4s ease;
+
+}
+
+
+@keyframes cardPop {
+
+  from {
+
+    opacity:0;
+
+    transform:scale(.95);
+
+  }
+
+  to {
+
+    opacity:1;
+
+    transform:scale(1);
+
+  }
+
+}
+
+
+
+.profileBig {
+
+  width:90px;
+
+  height:90px;
+
+  border-radius:50%;
+
+  background:#ffd6e7;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  font-size:45px;
+
+  margin:auto;
+
+}
+
+
+
+.heroCard {
+
+  background:linear-gradient(135deg,#ffd6e7,#fff);
+
+  padding:25px;
+
+  border-radius:30px;
+
+  margin-bottom:20px;
+
+  box-shadow:0 15px 35px rgba(214,51,132,.15);
+
+}
+
+
+.circleProgress {
+
+  width:100px;
+
+  height:100px;
+
+  border-radius:50%;
+
+  background:#d63384;
+
+  color:white;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  font-size:28px;
+
+  margin:20px auto;
+
+}
+
+
+
+
+.cycleHero {
+
+  background:linear-gradient(135deg,#ffe1ef,#ffffff);
+
+}
+
+
+.cycleBar {
+
+  height:12px;
+
+  background:#ffd6e7;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+}
+
+
+.cycleFill {
+
+  height:100%;
+
+  width:60%;
+
+  background:#d63384;
+
+  border-radius:20px;
+
+}
+
+
+.trackButton {
+
+  width:100%;
+
+  margin-top:10px;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:20px;
+
+  background:#fff0f7;
+
+  color:#d63384;
+
+  font-size:16px;
+
+}
+
+
+
+.loveHero {
+
+  background:linear-gradient(135deg,#ffd6e7,#fff);
+
+}
+
+
+.memoryCard {
+
+  border-left:5px solid #d63384;
+
+}
+
+
+.memoryCard small {
+
+  color:#a47791;
+
+}
+
+
+
+input {
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:#fff5fa;
+
+  margin-bottom:12px;
+
+  font-size:16px;
+
+}
+
+
+.noteCard small {
+
+  color:#a47791;
+
+}
+
+
+
+
+body.dark {
+
+  background:#140b12;
+
+  color:white;
+
+}
+
+
+body.dark .card {
+
+  background:#241522;
+
+  color:white;
+
+}
+
+
+body.dark .navbar {
+
+  background:rgba(40,20,35,.9);
+
+}
+
+
+body.dark textarea,
+body.dark input {
+
+  background:#352233;
+
+  color:white;
+
+}
+
+
+body.dark .quickMenu {
+
+  background:#241522;
+
+}
+
+
+body.dark .quickMenu button {
+
+  background:#352233;
+
+  color:#ff8fc4;
+
+}
+
+
+
+.eventItem {
+
+  background:#fff5fa;
+
+  padding:15px;
+
+  border-radius:20px;
+
+  margin-top:12px;
+
+}
+
+
+body.dark .eventItem {
+
+  background:#352233;
+
+}
+
+
+
+
+.calendar {
+
+  display:grid;
+
+  grid-template-columns:repeat(7,1fr);
+
+  gap:8px;
+
+  margin-top:20px;
+
+}
+
+
+
+.day {
+
+  aspect-ratio:1;
+
+  background:#fff5fa;
+
+  border-radius:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:14px;
+
+}
+
+
+.today {
+
+  background:#d63384;
+
+  color:white;
+
+}
+
+
+body.dark .day {
+
+  background:#352233;
+
+}
+
+
+body.dark .today {
+
+  background:#d63384;
+
+}
+
+
+
+
+.phone {
+
+  width:100%;
+
+  min-height:100vh;
+
+  display:flex;
+
+  justify-content:center;
+
+  background:#fff5fa;
+
+}
+
+
+.app {
+
+  width:100%;
+
+  max-width:430px;
+
+  min-height:100vh;
+
+  padding:20px;
+
+  padding-bottom:120px;
+
+  box-sizing:border-box;
+
+  overflow-x:hidden;
+
+}
+
+
+
+.page {
+
+  width:100%;
+
+  box-sizing:border-box;
+
+}
+
+
+
+.card {
+
+  width:100%;
+
+  box-sizing:border-box;
+
+  border-radius:25px;
+
+  padding:20px;
+
+  margin-bottom:18px;
+
+}
+
+
+
+.calendar {
+
+  width:100%;
+
+  display:grid;
+
+  grid-template-columns:repeat(7,1fr);
+
+  gap:6px;
+
+}
+
+
+
+.day {
+
+  width:100%;
+
+  aspect-ratio:1;
+
+  font-size:13px;
+
+}
+
+
+
+.navbar {
+
+  max-width:390px;
+
+  margin:auto;
+
+}
+
+
+
+textarea,
+input {
+
+  box-sizing:border-box;
+
+  max-width:100%;
+
+}
+
+
+
+@media(max-width:380px){
+
+  .app {
+
+    padding:15px;
+
+  }
+
+
+  .day {
+
+    font-size:11px;
+
+  }
+
+
+  .navbar span {
+
+    font-size:10px;
+
+  }
+
+}
+
