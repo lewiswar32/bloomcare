@@ -1,45 +1,124 @@
 import { useBloom } from "../context/BloomContext";
+import { useState } from "react";
 
 
 export default function Calendar() {
 
 
-  const { bloomData } = useBloom();
+  const { bloomData, setBloomData } = useBloom();
+
+
+  const [selectedDay, setSelectedDay] = useState(null);
+
 
 
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
 
 
 
-  function getDayType(day) {
-
-    const date = `2026-12-${String(day).padStart(2, "0")}`;
+  function toggleDay(type) {
 
 
-    if (bloomData.intimacyDays.includes(date)) {
+    if (!selectedDay) return;
 
+
+    if (type === "period") {
+
+
+      setBloomData({
+
+        ...bloomData,
+
+        periodDays: [
+
+          ...bloomData.periodDays,
+
+          selectedDay
+
+        ]
+
+      });
+
+
+    }
+
+
+
+    if (type === "ovulation") {
+
+
+      setBloomData({
+
+        ...bloomData,
+
+        ovulationDays: [
+
+          ...bloomData.ovulationDays,
+
+          selectedDay
+
+        ]
+
+      });
+
+
+    }
+
+
+
+    if (type === "intimacy") {
+
+
+      const date =
+        `2026-12-${String(selectedDay).padStart(2,"0")}`;
+
+
+      setBloomData({
+
+        ...bloomData,
+
+        intimacyDays: [
+
+          ...bloomData.intimacyDays,
+
+          date
+
+        ]
+
+      });
+
+
+    }
+
+
+  }
+
+
+
+
+  function getMarker(day) {
+
+
+    const date =
+      `2026-12-${String(day).padStart(2,"0")}`;
+
+
+    if (bloomData.intimacyDays.includes(date))
       return "💗";
 
-    }
 
-
-    if (bloomData.periodDays.includes(day)) {
-
+    if (bloomData.periodDays.includes(day))
       return "🔴";
 
-    }
 
-
-    if (bloomData.ovulationDays.includes(day)) {
-
+    if (bloomData.ovulationDays.includes(day))
       return "🌱";
-
-    }
 
 
     return "";
 
   }
+
 
 
 
@@ -49,7 +128,7 @@ export default function Calendar() {
 
 
       <h1>
-        📅 Calendar
+        📅 Cycle Calendar
       </h1>
 
 
@@ -68,10 +147,14 @@ export default function Calendar() {
 
           {days.map(day => (
 
+            <button
 
-            <div
               key={day}
+
               className="day"
+
+              onClick={() => setSelectedDay(day)}
+
             >
 
               <span>
@@ -80,12 +163,11 @@ export default function Calendar() {
 
 
               <strong>
-                {getDayType(day)}
+                {getMarker(day)}
               </strong>
 
 
-            </div>
-
+            </button>
 
           ))}
 
@@ -97,27 +179,37 @@ export default function Calendar() {
 
 
 
+
       <div className="card">
 
 
         <h2>
-          Legend
+          Selected Day: {selectedDay || "None"}
         </h2>
 
 
-        <p>
+        <button
+          className="trackButton"
+          onClick={() => toggleDay("period")}
+        >
           🔴 Period
-        </p>
+        </button>
 
 
-        <p>
+        <button
+          className="trackButton"
+          onClick={() => toggleDay("ovulation")}
+        >
           🌱 Ovulation
-        </p>
+        </button>
 
 
-        <p>
+        <button
+          className="trackButton"
+          onClick={() => toggleDay("intimacy")}
+        >
           💗 Intimacy
-        </p>
+        </button>
 
 
       </div>
