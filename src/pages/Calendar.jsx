@@ -4,6 +4,8 @@ import { calculateCycle } from "../utils/cycleCalculator";
 import { calculateAverageCycle } from "../utils/historyCalculator";
 import { calculateFertilityLevel } from "../utils/fertilityCalculator";
 import { generateFutureCycles } from "../utils/futureCycles";
+import { generatePredictionRange, calculateOvulationWindow } from "../utils/predictionEngine";
+import { calculateConfidence } from "../utils/confidenceCalculator";
 
 
 export default function Calendar() {
@@ -26,6 +28,22 @@ export default function Calendar() {
   const futureCycles = generateFutureCycles(
     bloomData.lastPeriodStart,
     averageCycle || bloomData.cycleLength
+  );
+
+
+  const predictionRange = generatePredictionRange(
+    bloomData.lastPeriodStart,
+    averageCycle || bloomData.cycleLength
+  );
+
+
+  const ovulationWindow = calculateOvulationWindow(
+    cycleInfo.nextPeriod
+  );
+
+
+  const confidence = calculateConfidence(
+    bloomData.cycleHistory
   );
 
 
@@ -340,14 +358,18 @@ export default function Calendar() {
 
 
         <p>
-          🔴 Next Period:
-          {cycleInfo.nextPeriod.toDateString()}
+          🔴 Expected Period:
+          {predictionRange.earliest.toDateString()}
+          -
+          {predictionRange.latest.toDateString()}
         </p>
 
 
         <p>
-          🌱 Ovulation:
-          {cycleInfo.ovulation.toDateString()}
+          🔥 Ovulation Window:
+          {ovulationWindow.start.toDateString()}
+          -
+          {ovulationWindow.end.toDateString()}
         </p>
 
 
@@ -358,6 +380,25 @@ export default function Calendar() {
           {cycleInfo.fertileEnd.toDateString()}
         </p>
 
+
+      </div>
+
+
+      <div className="card">
+
+        <h2>
+          📊 Prediction Confidence
+        </h2>
+
+
+        <p>
+          {confidence.icon} {confidence.level}
+        </p>
+
+
+        <p>
+          {confidence.message}
+        </p>
 
       </div>
 
