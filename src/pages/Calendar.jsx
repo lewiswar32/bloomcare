@@ -2,6 +2,7 @@ import { useBloom } from "../context/BloomContext";
 import { useState } from "react";
 import { calculateCycle } from "../utils/cycleCalculator";
 import { calculateAverageCycle } from "../utils/historyCalculator";
+import { calculateFertilityLevel } from "../utils/fertilityCalculator";
 
 
 export default function Calendar() {
@@ -24,13 +25,49 @@ export default function Calendar() {
   const [selectedDay, setSelectedDay] = useState(null);
 
 
+  const [currentMonth, setCurrentMonth] = useState(
+    new Date("2026-12-01")
+  );
 
-  const emptyDays = 2;
+
+  const year = currentMonth.getFullYear();
+
+  const month = currentMonth.getMonth();
+
+
+  const monthName = currentMonth.toLocaleString(
+    "default",
+    { month: "long" }
+  );
+
+
+  const daysInMonth = new Date(
+    year,
+    month + 1,
+    0
+  ).getDate();
+
+
+  const emptyDays = new Date(
+    year,
+    month,
+    1
+  ).getDay();
+
 
   const days = Array.from(
-    { length: 31 },
+    { length: daysInMonth },
     (_, i) => i + 1
   );
+
+
+  const selectedFertility =
+    selectedDay
+      ? calculateFertilityLevel(
+          new Date(year, month, selectedDay),
+          cycleInfo
+        )
+      : null;
 
 
 
@@ -88,7 +125,7 @@ export default function Calendar() {
 
 
       const date =
-        `2026-12-${String(selectedDay).padStart(2,"0")}`;
+        `${year}-${String(month + 1).padStart(2,"0")}-${String(selectedDay).padStart(2,"0")}`;
 
 
       setBloomData({
@@ -118,7 +155,7 @@ export default function Calendar() {
 
 
     const date =
-      new Date(`2026-12-${String(day).padStart(2,"0")}`);
+      new Date(year, month, day);
 
 
 
@@ -141,7 +178,7 @@ export default function Calendar() {
 
 
     if (bloomData.intimacyDays.includes(
-      `2026-12-${String(day).padStart(2,"0")}`
+      `${year}-${String(month + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`
     ))
       return "💗";
 
@@ -164,6 +201,24 @@ export default function Calendar() {
 
 
 
+  function previousMonth() {
+
+    setCurrentMonth(
+      new Date(year, month - 1, 1)
+    );
+
+  }
+
+
+  function nextMonth() {
+
+    setCurrentMonth(
+      new Date(year, month + 1, 1)
+    );
+
+  }
+
+
   return (
 
     <div className="page">
@@ -178,9 +233,23 @@ export default function Calendar() {
       <div className="card">
 
 
-        <h2>
-          December
-        </h2>
+        <div className="monthHeader">
+
+          <button onClick={previousMonth}>
+            ◀️
+          </button>
+
+
+          <h2>
+            {monthName} {year}
+          </h2>
+
+
+          <button onClick={nextMonth}>
+            ▶️
+          </button>
+
+        </div>
 
 
 
@@ -217,7 +286,7 @@ export default function Calendar() {
                   : bloomData.ovulationDays.includes(day)
                   ? "ovulationDay"
                   : bloomData.intimacyDays.includes(
-                      `2026-12-${String(day).padStart(2,"0")}`
+                      `${year}-${String(month + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`
                     )
                   ? "intimacyDay"
                   : ""
@@ -288,6 +357,15 @@ export default function Calendar() {
         <h2>
           Selected Day: {selectedDay || "None"}
         </h2>
+
+
+        {selectedFertility && (
+
+          <p>
+            {selectedFertility}
+          </p>
+
+        )}
 
 
         <button
