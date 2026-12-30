@@ -3,6 +3,7 @@ import { useState } from "react";
 import { calculateCycle } from "../utils/cycleCalculator";
 import { calculateAverageCycle } from "../utils/historyCalculator";
 import { calculateFertilityLevel } from "../utils/fertilityCalculator";
+import { generateFutureCycles } from "../utils/futureCycles";
 
 
 export default function Calendar() {
@@ -17,6 +18,12 @@ export default function Calendar() {
 
 
   const cycleInfo = calculateCycle(
+    bloomData.lastPeriodStart,
+    averageCycle || bloomData.cycleLength
+  );
+
+
+  const futureCycles = generateFutureCycles(
     bloomData.lastPeriodStart,
     averageCycle || bloomData.cycleLength
   );
@@ -160,25 +167,28 @@ export default function Calendar() {
 
 
     const predictedPeriod =
-      date.toDateString() === cycleInfo.nextPeriod.toDateString();
+      futureCycles.some(
+        cycle =>
+          date.toDateString() === cycle.period.toDateString()
+      );
 
 
 
     const predictedOvulation =
-      date.toDateString() === cycleInfo.ovulation.toDateString();
+      futureCycles.some(
+        cycle =>
+          date.toDateString() === cycle.ovulation.toDateString()
+      );
 
 
 
     const fertile =
-      date >= cycleInfo.fertileStart &&
-      date <= cycleInfo.fertileEnd;
+      futureCycles.some(
+        cycle =>
+          date >= cycle.fertileStart &&
+          date <= cycle.fertileEnd
+      );
 
-
-
-    if (bloomData.intimacyDays.includes(
-      `${year}-${String(month + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`
-    ))
-      return "💗";
 
 
 
