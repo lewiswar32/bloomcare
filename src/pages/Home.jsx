@@ -33,8 +33,13 @@ export default function Home() {
 
       <div className="heroCard">
 
+        <p className="small">
+          Your wellness today
+        </p>
+
+
         <h2>
-          Today's Overview
+          Feeling balanced ✨
         </h2>
 
 
@@ -46,7 +51,7 @@ export default function Home() {
 
 
         <p>
-          Everything is looking balanced today ✨
+          You're doing amazing. Keep looking after yourself 💗
         </p>
 
 
@@ -55,40 +60,63 @@ export default function Home() {
 
 
 
-      <Card title="🌸 Cycle">
+      <div className="statsGrid">
 
-        <h2>
-          Day 14
-        </h2>
+
+        <div className="miniCard">
+
+          <span>
+            🌸
+          </span>
+
+          <h3>
+            Cycle
+          </h3>
+
+          <p>
+            Day 14
+          </p>
+
+        </div>
+
+
+
+        <div className="miniCard">
+
+          <span>
+            😊
+          </span>
+
+          <h3>
+            Mood
+          </h3>
+
+          <p>
+            Happy
+          </p>
+
+        </div>
+
+
+      </div>
+
+
+
+
+      <Card title="📝 Daily Notes">
 
         <p>
-          Next phase approaching
+          Keep your thoughts, memories and important moments safe.
         </p>
 
       </Card>
 
 
 
-
-      <Card title="😊 Mood">
-
-        <p>
-          Feeling: Happy
-        </p>
+      <Card title="💗 Today's Reminder">
 
         <p>
-          Energy: ⚡ High
-        </p>
-
-      </Card>
-
-
-
-
-      <Card title="📝 Notes">
-
-        <p>
-          Keep your memories and thoughts safe
+          Drink water, relax and take time for yourself ✨
         </p>
 
       </Card>
