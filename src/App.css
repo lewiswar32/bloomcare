@@ -734,3 +734,41 @@ button:active {
   color:#927080;
 
 }
+
+.headerDay {
+
+  background: transparent;
+
+  font-weight: bold;
+
+  color: #d63384;
+
+}
+
+
+.periodDay {
+
+  background:#ffb3c1;
+
+  color:#9b1c31;
+
+}
+
+
+.ovulationDay {
+
+  background:#b7f7c8;
+
+  color:#176b2c;
+
+}
+
+
+.intimacyDay {
+
+  background:#e6b3ff;
+
+  color:#6a1b9a;
+
+}
+

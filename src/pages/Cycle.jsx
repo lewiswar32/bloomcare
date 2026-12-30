@@ -1,10 +1,23 @@
 import { useBloom } from "../context/BloomContext";
+import { calculateCycle } from "../utils/cycleCalculator";
+import { calculateAverageCycle } from "../utils/historyCalculator";
 
 
 export default function Cycle() {
 
 
   const { bloomData, setBloomData } = useBloom();
+
+
+  const averageCycle = calculateAverageCycle(
+    bloomData.cycleHistory
+  );
+
+
+  const cycleInfo = calculateCycle(
+    bloomData.lastPeriodStart,
+    averageCycle || bloomData.cycleLength
+  );
 
 
 
