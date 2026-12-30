@@ -21,7 +21,16 @@ export function BloomProvider({ children }) {
 
     lastPeriodStart: "2026-12-01",
 
-    cycleHistory: [],
+    cycleHistory: [
+      {
+        start: "2026-10-01",
+        length: 29
+      },
+      {
+        start: "2026-11-01",
+        length: 31
+      }
+    ],
 
     periodDays: [],
 

@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { useBloom } from "../context/BloomContext";
+import { calculateAverageCycle } from "../utils/historyCalculator";
 
 
 export default function Settings() {
 
 
   const { bloomData, setBloomData } = useBloom();
+
+
+  const averageCycle = calculateAverageCycle(
+    bloomData.cycleHistory
+  );
 
 
 
@@ -109,6 +115,30 @@ export default function Settings() {
 
       </div>
 
+
+
+
+      <div className="card">
+
+
+        <h2>
+          🧠 Cycle Learning
+        </h2>
+
+
+        <p>
+          Average Cycle:
+          {averageCycle ? `${averageCycle} days` : "Not enough data"}
+        </p>
+
+
+        <p>
+          Based on:
+          {bloomData.cycleHistory.length} cycles
+        </p>
+
+
+      </div>
 
 
 
