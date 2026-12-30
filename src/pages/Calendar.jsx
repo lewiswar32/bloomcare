@@ -160,20 +160,18 @@ export default function Calendar() {
 
 
     const predictedPeriod =
-      cycleInfo.nextPeriod.getDate() === day &&
-      cycleInfo.nextPeriod.getMonth() === 11;
+      date.toDateString() === cycleInfo.nextPeriod.toDateString();
 
 
 
     const predictedOvulation =
-      cycleInfo.ovulation.getDate() === day &&
-      cycleInfo.ovulation.getMonth() === 11;
+      date.toDateString() === cycleInfo.ovulation.toDateString();
 
 
 
     const fertile =
-      day >= cycleInfo.fertileStart.getDate() &&
-      day <= cycleInfo.fertileEnd.getDate();
+      date >= cycleInfo.fertileStart &&
+      date <= cycleInfo.fertileEnd;
 
 
 
@@ -183,16 +181,20 @@ export default function Calendar() {
       return "💗";
 
 
+
     if (predictedPeriod)
       return "🔴";
 
 
+
     if (predictedOvulation)
-      return "🌱";
+      return "🔥";
+
 
 
     if (fertile)
       return "✨";
+
 
 
     return "";
